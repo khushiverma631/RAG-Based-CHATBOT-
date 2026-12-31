@@ -39,7 +39,7 @@ Intersection over Union. However, model performance can vary depending
 on the dataset, preprocessing strategy, and tumor characteristics.
 """
 
-chunks = split_into_chunks(paper_excerpt, chunk_size=150, overlap=30)
+chunks = split_into_chunks(paper_excerpt, chunk_size=800, overlap=100)
 
 for index, chunk in enumerate(chunks, start=1):
     print(f"\n--- Chunk {index} ---")

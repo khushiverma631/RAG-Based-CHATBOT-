@@ -24,7 +24,7 @@ def main():
     question = "How does VIN help an agent plan a path?"
 
     # Step 4: Retrieve relevant passages
-    results = retriever.retrieve(question, top_k=3)
+    results = retriever.retrieve(question, top_k=4)
 
     # Step 5: Build context from the retrieved passages
     context_parts = []

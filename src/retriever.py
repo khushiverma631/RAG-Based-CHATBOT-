@@ -7,8 +7,9 @@ import numpy as np
 from ingest import ingest_pdf, PDF_PATH
 
 
+
 class DocumentRetriever:
-    def __init__(self, pdf_paths=None):
+    def __init__(self, pdf_paths=None, model=None):
         # Use the existing PDF by default, for backward compatibility.
         if pdf_paths is None:
             pdf_paths = [PDF_PATH]
@@ -34,8 +35,41 @@ class DocumentRetriever:
 
         print(f"Total chunks from all PDFs: {len(self.chunks)}")
 
-        print("Loading embedding model...")
-        self.model = SentenceTransformer("all-MiniLM-L6-v2")
+        if model is None:
+            print("Loading embedding model...")
+            self.model = SentenceTransformer("all-MiniLM-L6-v2")
+        else:
+            self.model = model
+
+# class DocumentRetriever:
+#     def __init__(self, pdf_paths=None):
+#         # Use the existing PDF by default, for backward compatibility.
+#         if pdf_paths is None:
+#             pdf_paths = [PDF_PATH]
+
+#         self.chunks = []
+
+#         print("Loading and processing PDFs...")
+
+#         for pdf_path in pdf_paths:
+#             pdf_path = Path(pdf_path)
+
+#             if not pdf_path.is_file():
+#                 raise FileNotFoundError(f"PDF not found: {pdf_path}")
+
+#             if pdf_path.suffix.lower() != ".pdf":
+#                 raise ValueError(f"Not a PDF file: {pdf_path.name}")
+
+#             pdf_chunks = ingest_pdf(pdf_path)
+#             self.chunks.extend(pdf_chunks)
+
+#         if not self.chunks:
+#             raise ValueError("No text chunks found in the supplied PDFs.")
+
+#         print(f"Total chunks from all PDFs: {len(self.chunks)}")
+
+#         print("Loading embedding model...")
+#         self.model = SentenceTransformer("all-MiniLM-L6-v2")
 
         texts = [chunk["text"] for chunk in self.chunks]
 

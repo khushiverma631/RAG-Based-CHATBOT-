@@ -24,7 +24,7 @@ def extract_pdf_pages(pdf_path):
     return pages
 
 
-def split_into_chunks(text, chunk_size=1000, overlap=150):
+def split_into_chunks(text, chunk_size=800, overlap=100):
     """Split text into overlapping character-based chunks."""
     if chunk_size <= 0:
         raise ValueError("chunk_size must be positive")
