@@ -7,11 +7,13 @@
 __pycache__/
 *.py[cod]
 *.log
-old.html
+tests/eval_results.json
+templates/old.html
 
 # Virtual environments
 .venv/
 venv/
+instance/
 env/
 
 # Uploaded documents and local data
