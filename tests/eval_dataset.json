@@ -1,0 +1,50 @@
+[
+  {
+    "id": "rag_variants",
+    "question": "What is the difference between RAG-Sequence and RAG-Token?",
+    "expected_source": "2005.11401.pdf",
+    "expected_pages": [2, 3],
+    "expected_keywords": ["RAG-Sequence", "RAG-Token", "document", "token"],
+    "should_refuse": false
+  },
+  {
+    "id": "dpr_architecture",
+    "question": "How does Dense Passage Retrieval (DPR) train its dual encoders and use in-batch negatives?",
+    "expected_source": "2004.04906.pdf",
+    "expected_pages": [2, 3, 4],
+    "expected_keywords": ["BERT", "encoder", "in-batch", "negative"],
+    "should_refuse": false
+  },
+  {
+    "id": "self_rag_tokens",
+    "question": "What reflection tokens does Self-RAG use to critique retrieval and generation?",
+    "expected_source": "2310.11511.pdf",
+    "expected_pages": [3, 4],
+    "expected_keywords": ["Retrieve", "ISREL", "ISSUP", "ISUSE"],
+    "should_refuse": false
+  },
+  {
+    "id": "crag_actions",
+    "question": "What are the three actions triggered by the retrieval evaluator in CRAG?",
+    "expected_source": "2401.15884.pdf",
+    "expected_pages": [3, 4, 5],
+    "expected_keywords": ["Correct", "Incorrect", "Ambiguous"],
+    "should_refuse": false
+  },
+  {
+    "id": "graphrag_leiden",
+    "question": "How does GraphRAG use the Leiden algorithm for hierarchical community detection?",
+    "expected_source": "2404.16130.pdf",
+    "expected_pages": [4, 5],
+    "expected_keywords": ["Leiden", "community", "summaries"],
+    "should_refuse": false
+  },
+  {
+    "id": "out_of_scope_refusal",
+    "question": "What is Groq API's pricing per million tokens in 2026?",
+    "expected_source": null,
+    "expected_pages": [],
+    "expected_keywords": [],
+    "should_refuse": true
+  }
+]
